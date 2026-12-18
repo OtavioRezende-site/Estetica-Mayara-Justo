@@ -235,7 +235,9 @@ footer h4{font-size:.72rem;font-weight:800;letter-spacing:.3em;text-transform:up
 .foot-links a{width:max-content;transition:color .3s,transform .4s var(--ease2)}
 .foot-links a:hover{color:#fff;transform:translateX(6px)}
 .foot-base{margin-top:4rem;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.84rem;color:rgba(255,255,255,.5)}
-.selo{position:fixed;left:18px;bottom:18px;z-index:85;background:rgba(23,18,20,.92);color:#ffd9df;font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:.55rem 1rem;border-radius:999px;backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.selo{position:fixed;left:18px;bottom:18px;z-index:85;transition:opacity .45s var(--ease2),bottom .6s var(--ease2)}
+.selo.hide-face{opacity:0!important;pointer-events:none}
+.selo{background:rgba(23,18,20,.92);color:#ffd9df;font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:.55rem 1rem;border-radius:999px;backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .sticky-cta{display:none}
 @media (max-width:1020px){
   .nav-links{display:none}
@@ -270,8 +272,8 @@ footer h4{font-size:.72rem;font-weight:800;letter-spacing:.3em;text-transform:up
   .dif-row{grid-template-columns:56px 1fr;padding:2rem .4rem;gap:1.2rem}
   .foot-grid{grid-template-columns:1fr}
   footer{padding-bottom:170px}
-  .selo{bottom:16px;left:14px;font-size:.58rem;padding:.45rem .8rem;opacity:.94;transition:bottom .6s var(--ease2)}
-  .selo.up{bottom:88px}
+  .selo{bottom:12px;left:12px;font-size:.54rem;padding:.4rem .7rem;opacity:.94}
+  .selo.up{bottom:84px}
   .sticky-cta{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:84;transform:translateY(140%);transition:transform .6s var(--ease2)}
   .sticky-cta.show{transform:none}
   .sticky-cta .btn{flex:1;justify-content:center;box-shadow:0 18px 42px rgba(200,16,46,.45)}
@@ -579,6 +581,9 @@ html.shot *,html.shot *::before,html.shot *::after{animation:none!important;tran
     progresso.style.transform = 'scaleX(' + (altura > 0 ? y / altura : 0) + ')';
     sticky.classList.toggle('show', y > window.innerHeight * .9);
     selo.classList.toggle('up', y > window.innerHeight * .9);
+    var rr = retrato.getBoundingClientRect();
+    var rostoBase = rr.top + rr.height * .42;
+    selo.classList.toggle('hide-face', rr.top < window.innerHeight - 30 && rostoBase > window.innerHeight - 170);
     if(!reduzido){
       if(y < window.innerHeight * 1.2){
         video.style.transform = 'scale(1.14) translateY(' + (y * .22) + 'px)';
